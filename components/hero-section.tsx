@@ -59,11 +59,11 @@ export function HeroSection() {
             Family-run, made-to-order Thai dishes on Main Street. Dine-in, takeaway, or order online — with plenty of
             vegan & gluten-free options.
           </p>
-          <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:justify-center sm:gap-4">
-            <Button asChild size="default" className="w-full sm:w-auto">
+          <div className="mt-6 flex flex-col gap-3 w-fit mx-auto sm:mt-8 sm:flex-row sm:justify-center sm:gap-4">
+            <Button asChild size="default">
               <Link href="#menu">Menu</Link>
             </Button>
-            <Button asChild size="default" variant="outline" className="w-full sm:w-auto bg-transparent text-white border-white hover:bg-white/10">
+            <Button asChild size="default" variant="outline" className="bg-transparent text-white border-white hover:bg-white/10">
               <Link href="#booking">Book a Table</Link>
             </Button>
           </div>

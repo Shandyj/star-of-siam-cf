@@ -1,5 +1,22 @@
 import { Card, CardContent } from "@/components/ui/card"
 import { Star } from "lucide-react"
+import Image from "next/image"
+
+const PartialStar = ({ fillPercentage }: { fillPercentage: number }) => (
+  <div className="relative inline-block h-4 w-4 sm:h-5 sm:w-5">
+    <Star className="absolute h-4 w-4 sm:h-5 sm:w-5 text-gray-300" fill="#D3D3D3" />
+    <div className="absolute overflow-hidden" style={{ width: `${fillPercentage}%`, height: '100%' }}>
+      <Star className="h-4 w-4 sm:h-5 sm:w-5" style={{fill: '#FBBC04', color: '#FBBC04'}} />
+    </div>
+  </div>
+)
+
+const getRoundedStarFill = (decimal: number) => {
+  const rounded = Math.round(decimal * 2) / 2
+  if (rounded === 0) return 0
+  if (rounded === 0.5) return 50
+  return 100
+}
 
 const reviews = [
   {
@@ -49,25 +66,33 @@ export function ReviewsSection() {
     <section className="border-b py-12 md:py-20">
       <div className="container px-4">
         <div className="mx-auto max-w-5xl">
-          <div className="mb-6 text-center sm:mb-8">
+          <div className="mb-8 text-center">
             <a
               href="https://www.google.com/search?q=star+of+siam+keswick+reviews"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border bg-card px-3 py-2 text-xs font-medium transition-colors hover:bg-accent sm:px-4 sm:text-sm"
+              className="inline-flex items-center gap-2.5 rounded-full border border-gray-300 bg-white px-4 py-2.5 text-sm font-medium shadow-sm transition-all hover:shadow-md hover:border-gray-400 sm:px-5 sm:py-3"
             >
-              <span>Google</span>
-              <span className="font-semibold">4.3</span>
-              <div className="flex">
-                {[...Array(5)].map((_, i) => (
-                  <Star key={i} className="h-3 w-3 fill-primary text-primary sm:h-4 sm:w-4" />
+              <Image 
+                src="/images/google-logo.svg" 
+                alt="Google" 
+                width={24} 
+                height={24}
+                className="h-5 w-5 sm:h-6 sm:w-6"
+              />
+              <span className="text-base font-semibold text-gray-900">Reviews</span>
+              <span className="text-base font-semibold text-gray-900">4.3</span>
+              <div className="flex gap-0.5">
+                {[...Array(4)].map((_, i) => (
+                  <Star key={i} className="h-4 w-4 sm:h-5 sm:w-5" style={{fill: '#FBBC04', color: '#FBBC04'}} />
                 ))}
+                {getRoundedStarFill(0.3) > 0 && <PartialStar fillPercentage={getRoundedStarFill(0.3)} />}
               </div>
             </a>
           </div>
 
           <div className="relative overflow-hidden">
-            <div className="flex animate-scroll-left gap-4 md:gap-6">
+            <div className="flex animate-scroll-left gap-4 md:gap-5">
               {/* First set of reviews */}
               {reviews.map((review, index) => (
                 <a
@@ -75,17 +100,17 @@ export function ReviewsSection() {
                   href="https://www.google.com/search?q=star+of+siam+keswick+reviews"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-[180px] flex-shrink-0"
+                  className="block w-[280px] flex-shrink-0"
                 >
-                  <Card className="h-full transition-shadow hover:shadow-lg">
-                    <CardContent className="p-3">
-                      <div className="mb-2 flex flex-wrap gap-0.5">
+                  <Card className="h-full border-gray-200 shadow-sm transition-all hover:shadow-md hover:border-gray-300 rounded-lg">
+                    <CardContent className="p-4">
+                      <div className="mb-3 flex gap-0.5">
                         {[...Array(review.rating)].map((_, i) => (
-                          <Star key={i} className="h-3 w-3 fill-primary text-primary" />
+                          <Star key={i} className="h-4 w-4" style={{fill: '#FBBC04', color: '#FBBC04'}} />
                         ))}
                       </div>
-                      <p className="break-words text-xs leading-relaxed text-muted-foreground">{review.text}</p>
-                      <p className="mt-2 break-words text-xs font-medium">— {review.author}</p>
+                      <p className="mb-3 text-sm leading-relaxed text-gray-700">{review.text}</p>
+                      <p className="text-xs font-medium text-gray-900">— {review.author}</p>
                     </CardContent>
                   </Card>
                 </a>
@@ -97,17 +122,17 @@ export function ReviewsSection() {
                   href="https://www.google.com/search?q=star+of+siam+keswick+reviews"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="block w-[180px] flex-shrink-0"
+                  className="block w-[280px] flex-shrink-0"
                 >
-                  <Card className="h-full transition-shadow hover:shadow-lg">
-                    <CardContent className="p-3">
-                      <div className="mb-2 flex flex-wrap gap-0.5">
+                  <Card className="h-full border-gray-200 shadow-sm transition-all hover:shadow-md hover:border-gray-300 rounded-lg">
+                    <CardContent className="p-4">
+                      <div className="mb-3 flex gap-0.5">
                         {[...Array(review.rating)].map((_, i) => (
-                          <Star key={i} className="h-3 w-3 fill-primary text-primary" />
+                          <Star key={i} className="h-4 w-4" style={{fill: '#FBBC04', color: '#FBBC04'}} />
                         ))}
                       </div>
-                      <p className="break-words text-xs leading-relaxed text-muted-foreground">{review.text}</p>
-                      <p className="mt-2 break-words text-xs font-medium">— {review.author}</p>
+                      <p className="mb-3 text-sm leading-relaxed text-gray-700">{review.text}</p>
+                      <p className="text-xs font-medium text-gray-900">— {review.author}</p>
                     </CardContent>
                   </Card>
                 </a>
