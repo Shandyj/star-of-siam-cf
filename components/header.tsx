@@ -1,6 +1,9 @@
+'use client'
+
 import Link from "next/link"
 import Image from "next/image"
 import { Button } from "@/components/ui/button"
+import { ScrollLink } from "@/components/scroll-link"
 
 export function Header() {
   return (
@@ -19,10 +22,10 @@ export function Header() {
 
         <div className="flex items-center gap-2 sm:gap-4">
           <Button asChild variant="ghost" size="sm" className="text-xs sm:text-sm">
-            <Link href="#menu">Menu</Link>
+            <ScrollLink href="#menu">Menu</ScrollLink>
           </Button>
           <Button asChild size="sm" className="text-xs sm:text-sm">
-            <Link href="#booking">Book Now</Link>
+            <ScrollLink href="#booking">Book Now</ScrollLink>
           </Button>
         </div>
       </div>

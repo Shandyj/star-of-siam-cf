@@ -3,6 +3,7 @@
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import { useEffect, useRef, useState } from "react"
+import { ScrollLink } from "@/components/scroll-link"
 
 export function HeroSection() {
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -60,10 +61,10 @@ export function HeroSection() {
           </p>
           <div className="mt-6 flex flex-col gap-3 w-fit mx-auto sm:mt-8 sm:flex-row sm:justify-center sm:gap-4">
             <Button asChild size="default">
-              <Link href="#menu">Menu</Link>
+              <ScrollLink href="#menu">Menu</ScrollLink>
             </Button>
             <Button asChild size="default" variant="outline" className="bg-transparent text-white border-white hover:bg-white/10">
-              <Link href="#booking">Book a Table</Link>
+              <ScrollLink href="#booking">Book a Table</ScrollLink>
             </Button>
           </div>
       </div>
