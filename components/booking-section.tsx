@@ -37,7 +37,7 @@ export function BookingSection() {
                     </a>
                   </Button>
                   <Button asChild variant="outline" className="w-full bg-transparent" size="default">
-                    <a href="https://booking.star-of-siam.co.uk" target="_blank" rel="noopener noreferrer">
+                    <a href="https://web.dojo.app/create_booking/vendor/egAxKvUZGUi3GFFEersIqV0R7PhEvbFkUr0l-_I145A_restaurant" target="_blank" rel="noopener noreferrer">
                       Book Online
                     </a>
                   </Button>
