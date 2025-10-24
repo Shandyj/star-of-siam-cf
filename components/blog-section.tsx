@@ -15,12 +15,11 @@ const blogPosts = [
 export function BlogSection() {
   return (
     <section className="border-b bg-muted/30 py-16 md:py-24">
-      <div className="container px-4">
-        <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-3xl px-4">
           <h2 className="mb-8 text-center font-serif text-3xl font-bold md:text-4xl">From Our Kitchen</h2>
           <div className="grid gap-6 md:grid-cols-2">
             {blogPosts.map((post, index) => (
-              <Card key={index} className="transition-shadow hover:shadow-lg">
+              <Card key={index}>
                 <CardContent className="pt-6">
                   <h3 className="mb-3 font-serif text-xl font-semibold">{post.title}</h3>
                   <p className="leading-relaxed text-muted-foreground">{post.description}</p>
@@ -28,7 +27,6 @@ export function BlogSection() {
               </Card>
             ))}
           </div>
-        </div>
       </div>
     </section>
   )

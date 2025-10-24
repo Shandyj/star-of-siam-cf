@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { menuData } from "@/lib/menu-data"
@@ -33,13 +34,13 @@ const dishImages: Record<string, string> = {
 
 export function MenuSection() {
   const [activeCategory, setActiveCategory] = useState("Curries")
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
 
   const activeSection = menuData.sections.find((section) => section.title === categoryMap[activeCategory])
 
   return (
     <section id="menu" className="border-b py-12 md:py-24">
-      <div className="container px-4">
-        <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl px-4">
           <h2 className="mb-8 text-center font-serif text-3xl font-bold md:text-4xl">Menu</h2>
 
           <div className="mb-8 flex flex-wrap justify-center gap-2">
@@ -47,7 +48,10 @@ export function MenuSection() {
               <Button
                 key={category}
                 variant={activeCategory === category ? "default" : "outline"}
-                onClick={() => setActiveCategory(category)}
+                onClick={() => {
+                  setActiveCategory(category)
+                  setExpandedIndex(null)
+                }}
                 className="text-xs sm:text-sm"
                 size="sm"
               >
@@ -66,51 +70,122 @@ export function MenuSection() {
               </div>
 
               <div className="space-y-4">
-                {activeSection.items.map((item, index) => (
-                  <Card key={index} className="overflow-hidden transition-shadow hover:shadow-md">
-                    <CardContent className="p-4 sm:p-6">
-                      <div className="flex items-center gap-4">
-                        <div className="flex-1 min-w-0">
-                          <div className="flex items-start justify-between gap-4 mb-2">
-                            <h4 className="font-semibold text-base sm:text-lg">{item.name}</h4>
-                            {item.price && (
-                              <div className="shrink-0 font-semibold text-sm sm:text-base">
-                                £{item.price.toFixed(2)}
-                              </div>
-                            )}
-                          </div>
-                          {item.description && (
-                            <p className="text-sm sm:text-base leading-relaxed text-muted-foreground">
-                              {item.description}
-                            </p>
-                          )}
-                          {item.alt_option && (
-                            <p className="mt-1 text-xs text-muted-foreground italic">{item.alt_option}</p>
-                          )}
-                          {item.prices_by_protein && (
-                            <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm">
-                              {Object.entries(item.prices_by_protein).map(([protein, price]) => (
-                                <span key={protein} className="text-muted-foreground">
-                                  {protein}: <span className="font-medium text-foreground">£{price.toFixed(2)}</span>
-                                </span>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                        <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-full bg-muted sm:h-24 sm:w-24">
-                          <img
-                            src={
-                              dishImages[item.name] ||
-                              `/.jpg?height=400&width=400&query=${encodeURIComponent(item.name + " Thai dish top view") || "/placeholder.svg"}`
-                            }
-                            alt={item.name}
-                            className="h-full w-full object-cover animate-[spin_20s_linear_infinite]"
-                          />
-                        </div>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
+                {activeSection.items.map((item, index) => {
+                  const isExpanded = expandedIndex === index
+                  return (
+                    <motion.div
+                      key={index}
+                      layout
+                      transition={{ duration: 0.5, ease: "easeInOut" }}
+                    >
+                      <Card className="overflow-hidden">
+                        <CardContent className="p-4 sm:p-6">
+                          <motion.div
+                            layout
+                            className={`flex ${isExpanded ? "flex-col" : "items-center gap-4"}`}
+                            transition={{ duration: 0.5, ease: "easeInOut" }}
+                          >
+                            <motion.div
+                              layout
+                              onClick={() => setExpandedIndex(isExpanded ? null : index)}
+                              className={`cursor-pointer overflow-hidden bg-muted ${isExpanded ? "mx-auto" : ""}`}
+                              animate={{
+                                width: isExpanded ? 256 : 80,
+                                height: isExpanded ? 256 : 80,
+                                borderRadius: isExpanded ? 8 : 9999,
+                              }}
+                              transition={{ duration: 0.5, ease: "easeInOut" }}
+                              style={{ order: isExpanded ? 1 : 2 }}
+                              whileHover={{ opacity: 0.8 }}
+                            >
+                              <motion.img
+                                src={
+                                  dishImages[item.name] ||
+                                  `/.jpg?height=400&width=400&query=${encodeURIComponent(item.name + " Thai dish top view") || "/placeholder.svg"}`
+                                }
+                                alt={item.name}
+                                className="h-full w-full object-cover"
+                                animate={{
+                                  rotate: isExpanded ? 0 : 360,
+                                }}
+                                transition={
+                                  isExpanded
+                                    ? { duration: 0.5, ease: "easeInOut" }
+                                    : { duration: 20, repeat: Infinity, ease: "linear" }
+                                }
+                              />
+                            </motion.div>
+
+                            <motion.div
+                              layout
+                              className="flex-1 min-w-0"
+                              animate={{
+                                width: isExpanded ? "100%" : "auto",
+                              }}
+                              transition={{ duration: 0.5, ease: "easeInOut" }}
+                              style={{ order: isExpanded ? 2 : 1 }}
+                            >
+                              <motion.div
+                                className="flex items-start justify-between gap-4 mb-2"
+                                animate={{ marginTop: isExpanded ? 16 : 0 }}
+                                transition={{ duration: 0.5, ease: "easeInOut" }}
+                              >
+                                <motion.h4
+                                  animate={{
+                                    fontSize: isExpanded ? "1.125rem" : "1rem",
+                                  }}
+                                  transition={{ duration: 0.5, ease: "easeInOut" }}
+                                  className="font-semibold"
+                                >
+                                  {item.name}
+                                </motion.h4>
+                                {item.price && (
+                                  <div className="shrink-0 font-semibold text-sm sm:text-base">
+                                    £{item.price.toFixed(2)}
+                                  </div>
+                                )}
+                              </motion.div>
+                              {item.description && (
+                                <motion.p
+                                  className="text-sm sm:text-base leading-relaxed text-muted-foreground"
+                                  initial={{ opacity: 0 }}
+                                  animate={{ opacity: 1 }}
+                                  transition={{ duration: 0.5, delay: 0.2 }}
+                                >
+                                  {item.description}
+                                </motion.p>
+                              )}
+                              {item.alt_option && (
+                                <motion.p
+                                  className="mt-1 text-xs text-muted-foreground italic"
+                                  initial={{ opacity: 0 }}
+                                  animate={{ opacity: 1 }}
+                                  transition={{ duration: 0.5, delay: 0.3 }}
+                                >
+                                  {item.alt_option}
+                                </motion.p>
+                              )}
+                              {item.prices_by_protein && (
+                                <motion.div
+                                  className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs sm:text-sm"
+                                  initial={{ opacity: 0 }}
+                                  animate={{ opacity: 1 }}
+                                  transition={{ duration: 0.5, delay: 0.4 }}
+                                >
+                                  {Object.entries(item.prices_by_protein).map(([protein, price]) => (
+                                    <span key={protein} className="text-muted-foreground">
+                                      {protein}: <span className="font-medium text-foreground">£{price.toFixed(2)}</span>
+                                    </span>
+                                  ))}
+                                </motion.div>
+                              )}
+                            </motion.div>
+                          </motion.div>
+                        </CardContent>
+                      </Card>
+                    </motion.div>
+                  )
+                })}
               </div>
 
               {activeSection.protein_price_band && (
@@ -138,7 +213,6 @@ export function MenuSection() {
               )}
             </div>
           )}
-        </div>
       </div>
     </section>
   )

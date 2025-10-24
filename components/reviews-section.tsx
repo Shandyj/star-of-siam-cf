@@ -64,8 +64,7 @@ const reviews = [
 export function ReviewsSection() {
   return (
     <section className="border-b py-12 md:py-20">
-      <div className="container px-4">
-        <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-5xl px-4">
           <div className="mb-8 text-center">
             <a
               href="https://www.google.com/search?q=star+of+siam+keswick+reviews"
@@ -91,7 +90,7 @@ export function ReviewsSection() {
             </a>
           </div>
 
-          <div className="relative overflow-hidden">
+          <div className="relative overflow-x-hidden py-4">
             <div className="flex animate-scroll-left gap-4 md:gap-5">
               {/* First set of reviews */}
               {reviews.map((review, index) => (
@@ -102,7 +101,7 @@ export function ReviewsSection() {
                   rel="noopener noreferrer"
                   className="block w-[280px] flex-shrink-0"
                 >
-                  <Card className="h-full border-gray-200 shadow-sm transition-all hover:shadow-md hover:border-gray-300 rounded-lg">
+                  <Card className="h-full border-gray-200 hover:border-gray-300">
                     <CardContent className="p-4">
                       <div className="mb-3 flex gap-0.5">
                         {[...Array(review.rating)].map((_, i) => (
@@ -124,7 +123,7 @@ export function ReviewsSection() {
                   rel="noopener noreferrer"
                   className="block w-[280px] flex-shrink-0"
                 >
-                  <Card className="h-full border-gray-200 shadow-sm transition-all hover:shadow-md hover:border-gray-300 rounded-lg">
+                  <Card className="h-full border-gray-200 hover:border-gray-300">
                     <CardContent className="p-4">
                       <div className="mb-3 flex gap-0.5">
                         {[...Array(review.rating)].map((_, i) => (
@@ -139,7 +138,6 @@ export function ReviewsSection() {
               ))}
             </div>
           </div>
-        </div>
       </div>
     </section>
   )

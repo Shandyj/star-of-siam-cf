@@ -1,8 +1,7 @@
 export function AboutSection() {
   return (
     <section className="border-b py-12 md:py-20">
-      <div className="container px-4">
-        <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-3xl px-4">
           <h2 className="mb-6 text-center font-serif text-2xl font-bold sm:mb-8 sm:text-3xl md:text-4xl">About Us</h2>
           <div className="leading-relaxed text-muted-foreground">
             <p className="text-sm sm:text-base">
@@ -12,7 +11,6 @@ export function AboutSection() {
               warm, flavour-packed Thai food and a genuine welcome.
             </p>
           </div>
-        </div>
       </div>
     </section>
   )

@@ -1,8 +1,7 @@
 export function Footer() {
   return (
     <footer className="border-t bg-secondary py-12 text-secondary-foreground">
-      <div className="container px-4">
-        <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-5xl px-4">
           <div className="grid gap-8 md:grid-cols-3">
             <div>
               <h3 className="mb-4 font-serif text-xl font-bold">Star of Siam</h3>
@@ -31,7 +30,6 @@ export function Footer() {
           <div className="mt-8 border-t border-secondary-foreground/20 pt-8 text-center text-sm opacity-75">
             <p>&copy; {new Date().getFullYear()} Star of Siam. All rights reserved.</p>
           </div>
-        </div>
       </div>
     </footer>
   )

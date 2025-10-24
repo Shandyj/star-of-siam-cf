@@ -5,8 +5,7 @@ import { Phone } from "lucide-react"
 export function BookingSection() {
   return (
     <section id="booking" className="border-b bg-muted/30 py-12 md:py-20">
-      <div className="container px-4">
-        <div className="mx-auto max-w-3xl">
+      <div className="mx-auto max-w-3xl px-4">
           <div className="grid gap-4 sm:gap-6 md:grid-cols-2">
             <Card>
               <CardContent className="p-4 sm:p-6">
@@ -46,7 +45,6 @@ export function BookingSection() {
               </CardContent>
             </Card>
           </div>
-        </div>
       </div>
     </section>
   )

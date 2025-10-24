@@ -50,8 +50,7 @@ export function HeroSection() {
       
       <div className="absolute inset-0 bg-black/50" />
       
-      <div className="container px-4 relative z-10">
-        <div className="mx-auto max-w-3xl text-center">
+      <div className="mx-auto max-w-3xl px-4 relative z-10 text-center">
           <h2 className="font-serif text-3xl font-bold leading-tight text-balance text-white sm:text-4xl md:text-5xl">
             Authentic Thai in Keswick
           </h2>
@@ -67,7 +66,6 @@ export function HeroSection() {
               <Link href="#booking">Book a Table</Link>
             </Button>
           </div>
-        </div>
       </div>
     </section>
   )
