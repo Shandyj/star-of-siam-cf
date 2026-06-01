@@ -1,0 +1,30 @@
+---
+import type { SiteContent } from '../lib/kv'
+
+interface Props {
+  posts: SiteContent['blog_posts']
+}
+
+const { posts } = Astro.props
+
+const cardBase =
+  'bg-card text-card-foreground flex flex-col gap-6 rounded-3xl border py-6 shadow-md hover:shadow-lg transition-shadow'
+---
+
+<section class="border-b bg-muted/30 py-16 md:py-24">
+  <div class="mx-auto max-w-3xl px-4">
+    <h2 class="mb-8 text-center font-serif text-3xl font-bold md:text-4xl">From Our Kitchen</h2>
+    <div class="grid gap-6 md:grid-cols-2">
+      {
+        posts.map((post) => (
+          <div class={cardBase}>
+            <div class="px-6 pt-6">
+              <h3 class="mb-3 font-serif text-xl font-semibold">{post.title}</h3>
+              <p class="leading-relaxed text-muted-foreground">{post.description}</p>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

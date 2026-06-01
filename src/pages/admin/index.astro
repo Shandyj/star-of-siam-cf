@@ -1,0 +1,137 @@
+---
+import '../../styles/global.css'
+
+export const prerender = false
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Star of Siam — Content Manager</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="font-sans antialiased bg-muted/30">
+    <div class="mx-auto flex h-screen max-w-2xl flex-col px-4">
+      <header class="flex items-center gap-3 border-b py-4">
+        <img src="/images/logo.svg" alt="" width="32" height="32" class="h-8 w-8" />
+        <h1 class="font-serif text-xl font-bold text-primary">Star of Siam — Content Manager</h1>
+      </header>
+
+      <div id="messages" class="flex-1 space-y-4 overflow-y-auto py-6"></div>
+
+      <form id="chat-form" class="flex items-center gap-2 border-t py-4">
+        <input
+          id="input"
+          type="text"
+          autocomplete="off"
+          placeholder="Type a message…"
+          class="flex-1 rounded-full border border-input bg-card px-4 py-2.5 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+        />
+        <button
+          type="submit"
+          id="send"
+          class="inline-flex h-10 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground shadow-md transition-all hover:bg-primary/90 hover:shadow-lg disabled:opacity-50"
+        >
+          Send
+        </button>
+      </form>
+    </div>
+
+    <script>
+      type ContentBlock = { type: string; text?: string }
+      type Message = { role: 'user' | 'assistant'; content: string | ContentBlock[] }
+
+      const GREETING =
+        'Hi! I can help you update the menu, prices, opening hours, or any text on the site. What would you like to change?'
+
+      const messagesEl = document.getElementById('messages') as HTMLDivElement
+      const form = document.getElementById('chat-form') as HTMLFormElement
+      const input = document.getElementById('input') as HTMLInputElement
+      const sendBtn = document.getElementById('send') as HTMLButtonElement
+
+      // Conversation history in Anthropic format. The greeting is display-only
+      // (the API requires the first message to come from the user).
+      const messages: Message[] = []
+
+      function textFromContent(content: string | ContentBlock[]): string {
+        if (typeof content === 'string') return content
+        return content
+          .filter((b) => b.type === 'text' && b.text)
+          .map((b) => b.text)
+          .join('\n')
+          .trim()
+      }
+
+      function bubble(role: 'user' | 'assistant', text: string) {
+        const wrap = document.createElement('div')
+        wrap.className = role === 'user' ? 'flex justify-end' : 'flex justify-start'
+        const inner = document.createElement('div')
+        inner.className =
+          (role === 'user'
+            ? 'bg-primary text-primary-foreground'
+            : 'bg-card text-card-foreground border') +
+          ' max-w-[85%] whitespace-pre-wrap rounded-2xl px-4 py-2.5 text-sm leading-relaxed shadow-sm'
+        inner.textContent = text
+        wrap.appendChild(inner)
+        messagesEl.appendChild(wrap)
+        messagesEl.scrollTop = messagesEl.scrollHeight
+        return inner
+      }
+
+      bubble('assistant', GREETING)
+
+      let busy = false
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault()
+        const text = input.value.trim()
+        if (!text || busy) return
+
+        busy = true
+        sendBtn.disabled = true
+        input.value = ''
+
+        bubble('user', text)
+        messages.push({ role: 'user', content: text })
+
+        const thinking = bubble('assistant', '…')
+
+        try {
+          const res = await fetch('/api/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages }),
+          })
+          const data = (await res.json()) as { error?: string; content?: ContentBlock[] }
+
+          if (!res.ok || data.error) {
+            thinking.textContent = data.error ?? 'Something went wrong.'
+          } else {
+            const content = data.content ?? []
+            const reply = textFromContent(content)
+            thinking.textContent = reply || '(no reply)'
+            messages.push({ role: 'assistant', content })
+          }
+        } catch (err) {
+          thinking.textContent = 'Network error — is the dev server running?'
+        } finally {
+          busy = false
+          sendBtn.disabled = false
+          input.focus()
+          messagesEl.scrollTop = messagesEl.scrollHeight
+        }
+      })
+
+      input.focus()
+    </script>
+  </body>
+</html>

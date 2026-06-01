@@ -1,0 +1,137 @@
+{
+  "notes": {},
+  "sections": [
+    {
+      "title": "Starters",
+      "items": [
+        { "name": "Chicken Satay", "description": "Chicken, Thai herbs, marinated & grilled, served with peanut sauce.", "price": 7.75 },
+        { "name": "Chicken Wings", "description": "Marinated and fried until crisp, seasoned simply with salt, white pepper, and a touch of garlic. Served with sweet chilli sauce.", "price": 7.95 },
+        { "name": "Pork Spare Ribs", "description": "Slow cooked marinated ribs dressed with chef's own bbq sauce and sesame seeds.", "price": 7.95 },
+        { "name": "Thai Dimsum", "description": "Mixed pork and prawns with water chestnuts, spring onions served with sweet soy vinegar.", "price": 7.95 },
+        { "name": "Prawn Toast", "description": "Blended chicken, prawn spread on toasted baguette and sesame seeds, served with sweet chilli sauce.", "price": 7.75 },
+        { "name": "Prawn Tempura", "description": "King prawns deep fried in batter and panko crumbs, served with sweet chilli sauce.", "price": 7.50 },
+        { "name": "Squid Tempura", "description": "Deep fried squid in batter and panko crumbs, served with sweet chilli sauce.", "price": 7.50 },
+        { "name": "Thai Fish Cakes", "description": "Thai herbs, spices, green beans, kaffir leaves and blended fish.", "price": 7.50 }
+      ]
+    },
+    {
+      "title": "Vegetarian Starters",
+      "items": [
+        { "name": "Veg Tempura", "description": "Mixed vegetables deep fried in light batter and served with tamarind sauce with crushed peanuts.", "price": 7.00 },
+        { "name": "Veg Spring Rolls", "description": "Carrots, cabbage, leek, glass noodles stir fried and wrapped into rolls. Fried and served with sweet chilli sauce.", "price": 7.50 },
+        { "name": "Veg Gyoza", "description": "Mixed veg in dumpling wrapper, fried and served with sweet chilli sauce.", "price": 7.50 },
+        { "name": "Tung Tong", "description": "Golden crispy fried parcels filled with a blend of potato, sweet potato, and caramelised onions. Served with a light sweet chilli sauce.", "price": 7.50 }
+      ]
+    },
+    {
+      "title": "Sharing Platters",
+      "items": [
+        { "name": "Mixed Platter (serves 2)", "description": "Spring rolls, Chicken satay, Chicken wings, Prawn toast & Tung Tong. Served with sweet chilli sauce & satay sauce.", "price": 18.50, "alt_option": "£10.00 for mixed platter for one" },
+        { "name": "Veg Platter (serves 2)", "description": "Spring rolls, veg gyoza, Veggie satay & Tung tong served with sweet chilli sauce & tamarind sauce.", "price": 16.0 }
+      ]
+    },
+    {
+      "title": "Soups",
+      "items": [
+        { "name": "Tom Yum", "description": "Hot and sour tom yum soup with lemongrass, kaffir leaves, tomatoes, mushroom and other Thai herbs and sauces.", "prices_by_protein": { "Mushroom": 6.75, "Chicken": 7.50, "Prawn": 8.50, "Seafood": 9.00 } },
+        { "name": "Tom Kha", "description": "Coconut milk based soup with lemongrass, galangal, tomatoes, fresh coriander, lime leaves & mushrooms.", "prices_by_protein": { "Mushroom": 6.75, "Chicken": 7.50, "Prawn": 8.50, "Seafood": 9.00 } }
+      ]
+    },
+    {
+      "title": "Salads",
+      "items": [
+        { "name": "Papaya Salad", "description": "A traditional Thai salad of papaya, carrots, tomatoes, green beans, peanuts and served with our own papaya sauce.", "price": 11.75 },
+        { "name": "Thai Beef Salad", "description": "A spicy beef salad freshly prepared with onions, spring onions, cucumber and served with our own Thai style sauce.", "price": 14.95 },
+        { "name": "Laab Gai", "description": "A spicy chicken salad freshly prepared with chilli flakes, red onions, spring onions, fresh mint, lime juice and ground roasted sticky rice to add aroma.", "price": 13.0 }
+      ]
+    },
+    {
+      "title": "Chef Specials",
+      "subtitle": "(all specials come with a side of your choice)",
+      "items": [
+        { "name": "Crying Tiger Sirloin", "description": "Sirloin steak in Thai marinate, grilled and served on a sizzling plate of vegetables and garlic and pepper style sauce.", "price": 26.95 },
+        { "name": "Sea Bass Fillet", "description": "\"Pla nung ma nao\" steamed sea bass on a plate of steamed cabbage. A spicy chilli sauce dressed with Thai herbs and lime.", "price": 24.95 },
+        { "name": "Salmon Panang", "description": "Salmon fillet dressed in creamy panang curry. Served on a plate of mixed vegetables.", "price": 24.95 },
+        { "name": "Seafood Special Curry", "description": "Fragrant red curry paste cooked in coconut milk, mixed seafood and mixed veg.", "price": 20.0 },
+        { "name": "Duck Tamarind", "description": "Aromatic duck breast served on a plate of mixed vegetables with homemade tamarind sauce. Served with a topping of fried onions.", "price": 24.95 }
+      ]
+    },
+    {
+      "title": "Stir Fry",
+      "protein_price_band": "A",
+      "items": [
+        { "name": "Sweet & Sour Stir Fry", "description": "A sweet and sour stir fry with pineapple, onions, bell peppers, spring onions and tomatoes." },
+        { "name": "Oyster Sauce Stir Fry", "description": "Fragrant oyster sauce stir fried with garlic, onions, bell peppers, mushrooms, carrots and spring onions." },
+        { "name": "Garlic Pepper Stir Fry", "description": "Garlic and black pepper stir fry with onions, spring onions and bell peppers." },
+        { "name": "Cashew Nut Stir Fry", "description": "A saucy cashew nuts stir fried with garlic, onions, bell peppers, carrots, spring onions." },
+        { "name": "Ginger Stir Fry", "description": "Aromatic and herby fresh ginger stir fry with garlic, onions, bell peppers, carrots, mushrooms and spring onions." },
+        { "name": "Basil Stir Fry", "description": "A spicy garlic, fresh chilli stir fry with green beans, onions, bell peppers and basil leaves." },
+        { "name": "Curry Paste Stir Fry", "description": "A stir fry with a bit of heat, red curry paste, green beans, bamboo shoots, krachai, green peppercorn and basil leaves." },
+        { "name": "Pad Shar Stir Fry", "description": "Fresh mixed vegetables, and fragrant herbs; basil, kaffir lime leaves, and galangal. Stir-fried in a savoury blend of garlic, chili, peppercorns." },
+        { "name": "Tofu Beansprout Stir Fry", "description": "Lightly fried tofu with fresh beansprouts, stir-fried in a tasty soy and garlic sauce.", "price": 12.50 }
+      ]
+    },
+    {
+      "title": "Curries",
+      "protein_price_band": "A",
+      "items": [
+        { "name": "Jungle Curry", "description": "Spicy jungle curry paste cooked in a clear soup with bamboo shoots, krachai, green beans, broccoli, mushrooms, green peppercorn and sweet basil.", "color": "bg-emerald-600" },
+        { "name": "Panang Curry", "description": "Panang curry paste in coconut milk with bell peppers, green beans and kaffir lime leaves.", "color": "bg-orange-500" },
+        { "name": "Pineapple Curry", "description": "Pineapple curry paste cooked in coconut milk with pineapples, cherry tomatoes and carrots with sweet basil.", "color": "bg-yellow-500" },
+        { "name": "Red Curry", "description": "A tasty red curry paste in coconut milk with bamboo shoots, courgettes, bell peppers and sweet basil.", "color": "bg-red-500" },
+        { "name": "Green Curry", "description": "Green curry paste in coconut milk, bamboo shoots, courgettes, bell peppers, green beans and basil.", "color": "bg-green-500" },
+        { "name": "Massaman Curry", "description": "A mild savoury curry with hints of star anise. Cooked with onions, carrots and potatoes with a topping of fried onions and cashew nuts.", "color": "bg-amber-700" },
+        { "name": "Yellow Curry", "description": "A mild savoury curry with coconut milk. Cooked with carrots, onions & potatoes, with a topping of fried onions.", "color": "bg-yellow-400" }
+      ]
+    },
+    {
+      "title": "Fried Rice & Noodles",
+      "protein_price_band": "B",
+      "items": [
+        { "name": "Pad Thai", "description": "Rice stick noodles stir fried in our own pad thai sauce with eggs, carrots, beansprouts, spring onions and crushed peanuts." },
+        { "name": "Pad Mee Noodles", "description": "Egg noodle stir fried with eggs, sweetheart cabbage, broccoli, mushrooms, beansprouts, sliced carrots, onion and spring onions." },
+        { "name": "Pad Si Ew Noodle", "description": "Stir-fried wide rice noodles tossed with egg, crisp seasonal veg and your choice of meat in a rich, slightly sweet soy sauce. Smoky from the wok, comforting and full of savoury flavour." },
+        { "name": "Pad Kee Mow", "description": "Fat rice stick noodles with fresh chilli, garlic, egg, bell peppers, carrots, mushrooms, krachai, green peppercorn, green beans and sweet basil." },
+        { "name": "Singapore Noodles", "description": "Stir fried vermicelli rice noodles with egg, fresh chilli, garlic, beansprouts, sweetheart cabbage, broccoli, mushroom, carrots, onions and spring onions." },
+        { "name": "Thai Style Fried Rice", "description": "Stir fried steamed rice with egg, onion, cabbage, carrots, broccoli and topped with spring onions." },
+        { "name": "Pineapple Fried Rice", "description": "Steamed rice stir fried with egg, onions, carrots, broccoli, pineapple, a topping of cashew nuts and spring onions." },
+        { "name": "Basil Fried Rice", "description": "Stir fried steamed rice dish with fresh chilli, garlic, eggs, onions, green beans, broccoli, carrots and sweet basil." }
+      ]
+    },
+    {
+      "title": "Sides & Extras",
+      "items": [
+        { "name": "Steamed Rice", "price": 3.5 },
+        { "name": "Coconut Rice", "price": 4.0 },
+        { "name": "Sticky Rice", "price": 4.0 },
+        { "name": "Egg Fried Rice", "price": 4.0 },
+        { "name": "Egg Noodles", "price": 4.0 },
+        { "name": "Rice Noodles", "price": 4.0 },
+        { "name": "Chips", "price": 3.5 },
+        { "name": "Salt & Pepper Chips", "price": 4.0 },
+        { "name": "Thai Crackers", "price": 4.0 },
+        { "name": "White Crackers", "price": 3.5 },
+        { "name": "Steamed Veg", "price": 3.5 },
+        { "name": "Sweet & Sour Sauce", "price": 2.95 }
+      ]
+    }
+  ],
+  "protein_price_bands": {
+    "A": {
+      "Mixed Veg": 10.95,
+      "Tofu": 11.95,
+      "Pork": 11.95,
+      "Chicken": 12.5,
+      "Beef": 12.95,
+      "Duck or King Prawn": 14.0
+    },
+    "B": {
+      "Mixed Veg": 10.95,
+      "Tofu": 11.95,
+      "Pork": 11.95,
+      "Chicken": 12.5,
+      "Beef": 12.95,
+      "Duck or King Prawn": 14.0
+    }
+  }
+}

@@ -1,0 +1,16 @@
+name = "star-of-siam"
+compatibility_date = "2024-09-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "REPLACE_WITH_PRODUCTION_KV_ID"
+preview_id = "REPLACE_WITH_PREVIEW_KV_ID"
+
+# Used by Astro's session support on the Cloudflare adapter. Declared so the
+# binding resolves locally (Miniflare provisions it on demand). Not used by the site.
+[[kv_namespaces]]
+binding = "SESSION"
+id = "REPLACE_WITH_SESSION_KV_ID"
+preview_id = "REPLACE_WITH_SESSION_PREVIEW_KV_ID"

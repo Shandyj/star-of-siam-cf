@@ -1,0 +1,66 @@
+---
+import '../styles/global.css'
+import { getMenu, getSiteContent } from '../lib/kv'
+import Header from '../components/Header.astro'
+import HeroSection from '../components/HeroSection.astro'
+import ReviewsSection from '../components/ReviewsSection.astro'
+import MenuSection from '../components/MenuSection.tsx'
+import BookingSection from '../components/BookingSection.astro'
+import AboutSection from '../components/AboutSection.astro'
+import BlogSection from '../components/BlogSection.astro'
+import Footer from '../components/Footer.astro'
+
+export const prerender = false
+
+const kv = Astro.locals.runtime.env.CONTENT
+const menu = await getMenu(kv)
+const site = await getSiteContent(kv)
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Star of Siam - Authentic Thai Restaurant in Keswick</title>
+    <meta
+      name="description"
+      content="Family-run, made-to-order Thai dishes on Main Street. Dine-in, takeaway, or order online - with plenty of vegan & gluten-free options."
+    />
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="font-sans antialiased">
+    <main class="min-h-screen">
+      <Header />
+      <HeroSection hero={site.hero} />
+      <ReviewsSection reviews={site.reviews} contact={site.contact} />
+      <MenuSection client:load menu={menu} />
+      <BookingSection contact={site.contact} />
+      <AboutSection about={site.about} />
+      <BlogSection posts={site.blog_posts} />
+      <Footer contact={site.contact} />
+    </main>
+
+    <script>
+      // Smooth-scroll for in-page anchor links (header nav + hero CTAs).
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement
+        const link = target.closest('a[href^="#"]') as HTMLAnchorElement | null
+        if (!link) return
+        const id = link.getAttribute('href')?.slice(1)
+        if (!id) return
+        const el = document.getElementById(id)
+        if (el) {
+          e.preventDefault()
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+      })
+    </script>
+  </body>
+</html>

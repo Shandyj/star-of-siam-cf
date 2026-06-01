@@ -1,30 +1,23 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# build output
+dist/
+# generated types
+.astro/
 
 # dependencies
-/node_modules
+node_modules/
 
-# next.js
-/.next/
-/out/
+# local env
+.env
+.env.local
+.dev.vars
 
-# production
-/build
+# cloudflare / wrangler local state
+.wrangler/
 
-# debug
+# macOS
+.DS_Store
+
+# logs
+*.log
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# env files
-.env*
-
-# vercel
-.vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts
-
-# local git commands reference
-git-commands.md
+pnpm-debug.log*

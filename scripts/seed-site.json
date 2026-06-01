@@ -1,0 +1,35 @@
+{
+  "hero": {
+    "headline": "Authentic Thai in Keswick",
+    "subheadline": "Family-run, made-to-order Thai dishes on Main Street. Dine-in, takeaway, or order online — with plenty of vegan & gluten-free options.",
+    "video_src": "/hero-video-min.mp4",
+    "placeholder_src": "/hero-placeholder.jpg"
+  },
+  "contact": {
+    "phone": "07823673738",
+    "address": "Main Street, Keswick",
+    "hours_days": "Monday - Sunday",
+    "hours_time": "12:00 PM - 9:00 PM",
+    "order_url": "https://order.star-of-siam.co.uk",
+    "booking_url": "https://web.dojo.app/create_booking/vendor/egAxKvUZGUi3GFFEersIqV0R7PhEvbFkUr0l-_I145A_restaurant",
+    "google_reviews_url": "https://www.google.com/search?q=star+of+siam+keswick+reviews",
+    "google_rating": 4.3
+  },
+  "about": {
+    "text": "Star of Siam is run by Chef Wanlapha \"Tu\" and the team, bringing recipes from Bangkok & Chiang Mai to the Lake District. We cook everything fresh to order, balance spice for any palate, and look after dietary needs with care. From locals popping in mid-week to hikers landing after Catbells, our goal's the same: warm, flavour-packed Thai food and a genuine welcome."
+  },
+  "reviews": [
+    { "author": "Peter", "text": "If you want something to fill you up, this is the place to go. Taste isn't sacrificed either, it has everything the size and the spice.", "rating": 5 },
+    { "author": "Alice", "text": "Food was amazing. ordered the Pad Thai and it was like a portal back to thailand!! highly reccomend", "rating": 5 },
+    { "author": "Rose", "text": "Real restaurant with REAL THAI chefs. never been disappointed. Everything on the menu exceeds expectations", "rating": 5 },
+    { "author": "Michael", "text": "Absolutely delicious! The green curry was perfectly balanced with just the right amount of spice. Will definitely be back.", "rating": 5 },
+    { "author": "Sophie", "text": "Best Thai food in the Lake District! Fresh ingredients, authentic flavors, and generous portions. Highly recommend the Massaman curry.", "rating": 5 },
+    { "author": "David", "text": "Chef Tu's cooking is exceptional. Every dish we tried was bursting with flavor. The spring rolls are a must-try!", "rating": 5 },
+    { "author": "Emma", "text": "Fantastic experience! The staff were friendly and the food arrived quickly. The Pad See Ew was incredible.", "rating": 5 },
+    { "author": "Oliver", "text": "Authentic Thai cuisine at its finest. The Tom Yum soup was exactly like what I had in Bangkok. Outstanding!", "rating": 5 }
+  ],
+  "blog_posts": [
+    { "title": "The Secret to Perfect Pad Thai", "description": "Discover the traditional techniques behind our most popular dish and what makes it authentically Thai." },
+    { "title": "A Journey Through Thai Curry Pastes", "description": "Learn about the different curry pastes we use and how each one creates unique flavors in our dishes." }
+  ]
+}
